@@ -225,11 +225,11 @@ export default function ForumCard({
 
   return (
     <Collapsible
-      className=" rounded-full flex items-center w-[90%] h-[30%] border-[#fffbee] bg-[#fff9e7] dark:bg-[#6f5345] text-[#fffbee] md:h-fit md:w-[50%] mb-3"
+      className=" rounded-full flex items-center w-[95%] h-[30%] border-[#fffbee] text-[#fffbee] md:h-fit md:w-[50%] mb-3"
       open={isViewingComments}
       onOpenChange={() => handleViewComments()}
     >
-      <Card className="flex items-center w-[90%] h-[30%] border-[#fffbee] bg-[#fff9e7] dark:bg-[#6f5345] text-[#fffbee] md:h-fit md:w-full">
+      <Card className="flex items-center w-full -ml-1 h-[30%] border-[#fffbee] bg-[#fff9e7] dark:bg-[#6f5345] text-[#fffbee] md:h-fit md:w-full">
         <CardHeader className="w-full text-3xl font-semibold text-[#8b6959] dark:text-[#fffbee]">
           {title}
         </CardHeader>
@@ -293,11 +293,10 @@ export default function ForumCard({
               <TooltipTrigger
                 render={
                   <Button
-                    variant="outline"
-                    className="cursor-pointer hover:dark:bg-[#654b3e] hover:bg-[#ece5d3] bg-[#fff9e7] ml-3"
+                    className="bg-[#fff9e7] border-[#624a3e] text-[#6f5345] hover:bg-[#ece5d3] hover:text-[#6f5345] dark:bg-[#6f5345] dark:text-[#fffbee] hover:dark:bg-[#654b3e]"
                     onClick={() => setIsReplying(!isReplying)}
                   >
-                    <FaReply className="dark:text-[#fffbee] text-[#8b6959]" />
+                    <FaReply className="dark:text-[#fffbee] text-[#6f5345]" />
                   </Button>
                 }
               />
@@ -305,7 +304,6 @@ export default function ForumCard({
                 <p className="text-lg">Click to leave a commnent!</p>
               </TooltipContent>
             </Tooltip>
-            <span className="flex mt-1 ml-auto">{dateString}</span>
             <div className="ml-3">
               {comments.length > 0 && (
                 <Tooltip>
