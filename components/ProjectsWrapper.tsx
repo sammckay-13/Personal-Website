@@ -17,6 +17,7 @@ import Coded_message from "@/assets/imgs/projects/Coded_message.png";
 import Hermes_Discord from "@/assets/imgs/projects/HermesDiscord.png";
 import AnteraCodex from "@/assets/imgs/projects/AnteraCodex.png";
 import ImagePlaceholder from "@/assets/imgs/ImagePlaceholder.png";
+import WebDNDCodex from "@/assets/imgs/projects/WebDNDCodex.png"
 import ProjectDialog from "./ProjectDialog";
 import { useState } from "react";
 import ProjectCard from "./ProjectCard";
@@ -45,6 +46,12 @@ export default function ProjectsWrapper() {
         "A sign-in system for members of Noconet, a non-profit designed to help people in Northern Colorado find job opportunities. The previous google sheet was inefficient, so I created a system that is user-friendly.",
       url: "https://github.com/sammckay-13/NocoNetAttendanceApp",
       image: NoconetSignIn,
+    },
+    {
+      name: "Web DND Codex",
+      description: "A web based Dungeons and Dragons codex with betterAuth integration for users to create accounts to save their Dungeons and Dragons Non-Player Characters.",
+      url: "https://mckaypable.com/codex",
+      image: WebDNDCodex,
     },
     {
       name: "Bidder Faster Stronger",

@@ -110,7 +110,7 @@ export function CreateCharacterDialog({
         }
       >
         <FaPlus />
-        <span className="mt-1 mb-1 text-xl">Create a Character</span>
+        <span className="mt-1 text-xl">Create a Character</span>
       </DialogTrigger>
 
       <DialogContent

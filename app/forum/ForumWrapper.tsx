@@ -48,7 +48,7 @@ export default function ForumWrapper({
     <div className="flex flex-col ml-3 items-center gap-5 mt-5">
       <Card
         id="blog-wrapper"
-        className="flex items-center w-fit border bg-[#6f5345] border-[#b7a799] mt-15 h-fit"
+        className="flex items-center w-fit border bg-[#6f5345] border-[#b7a799] mt-15 h-fit -ml-2"
       >
         <CardContent className="flex gap-4 text-lg text-[#fffbee]">
           <div>
@@ -58,14 +58,14 @@ export default function ForumWrapper({
         </CardContent>
       </Card>
 
-      <div className="flex flex-row w-[50%] justify-between items-center">
+      <div className="flex flex-row w-full md:w-[30%] justify-between items-center">
         <Button
           variant="outline"
-          className="border border-[#624a3e] hover:bg-[#ece5d3] hover:text-[#6f5345] font-semibold text-[#6f5345] w-[75%] h-fit p-2 bg-[#fff9e7] dark:bg-[#6f5345] hover:dark:bg-[#654b3e] dark:text-[#fffbee] hover:cursor-pointer"
+          className="border border-[#624a3e] hover:bg-[#ece5d3] hover:text-[#6f5345] font-semibold text-[#6f5345] w-[65%] md:w-[70%] h-fit p-2 bg-[#fff9e7] dark:bg-[#6f5345] hover:dark:bg-[#654b3e] dark:text-[#fffbee] hover:cursor-pointer"
           onClick={() => setIsOpen(true)}
         >
           <FaPlus />
-          <span className="mt-1 mb-1 text-xl">Create a Post</span>
+          <span className="mt-1 text-xl">Create a Post</span>
         </Button>
         <motion.div whileTap={{ scale: 0.92 }} transition={{ duration: 0.12 }}>
           <Tooltip>
@@ -80,7 +80,7 @@ export default function ForumWrapper({
                       : "Sorted by newest. Click to sort by most reactions."
                   }
                   onClick={() => setSort(byReactions ? "newest" : "reactions")}
-                  className={`w-fit cursor-pointer border px-3 py-2 h-fit text-lg font-semibold transition-colors duration-300 ${
+                  className={`w-fit cursor-pointer border px-3 mr-2 py-2 h-full text-lg font-semibold transition-colors duration-300 ${
                     byReactions
                       ? "bg-[#dc9954] border-[#dc9954] text-[#fffbee] hover:bg-[#c98a48] hover:text-[#fffbee] dark:bg-[#dc9954] dark:hover:bg-[#c98a48]"
                       : "bg-[#fff9e7] border-[#624a3e] text-[#6f5345] hover:bg-[#ece5d3] hover:text-[#6f5345] dark:bg-[#6f5345] dark:text-[#fffbee] dark:hover:bg-[#654b3e]"
