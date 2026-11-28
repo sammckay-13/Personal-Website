@@ -166,7 +166,7 @@ export default function CodexWrapper({
                 </AnimatePresence>
               </span>
 
-              <span className="relative inline-flex overflow-hidden mt-1 lg:mt-0">
+              <span className="relative inline-flex overflow-hidden lg:mt-0">
                 <AnimatePresence mode="wait" initial={false}>
                   <motion.span
                     key={sort}
@@ -174,6 +174,7 @@ export default function CodexWrapper({
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -14, opacity: 0 }}
                     transition={{ duration: 0.16 }}
+                    className="mt-1"
                   >
                     {byAlphabetical ? "Alphabetical" : "Newest"}
                   </motion.span>

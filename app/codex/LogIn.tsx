@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import type { LoginDialogProps } from "@/lib/types";
+import { IoIosLogIn } from "react-icons/io";
 
 const errorRing =
   "border-red-500 ring-2 ring-red-500/40 focus-visible:border-red-500 focus-visible:ring-red-500/40";
@@ -116,14 +117,19 @@ export default function LogIn({
           className={outlineButton}
           onClick={handleLogOut}
         >
+          <span className="text-lg p-1 flex gap-1 mt-1">
+
           Log Out
+          </span>
         </Button>
       ) : (
         <Dialog open={isOpen} onOpenChange={handleOpenChange}>
           <DialogTrigger
             render={<Button variant="outline" className={outlineButton} />}
           >
+            <span className="text-lg p-1 flex gap-1 mt-1">
             Log In
+            </span>
           </DialogTrigger>
 
           <DialogContent className="bg-[#6f5345] border border-[#fffbee] text-[#fffbee]">
@@ -152,7 +158,7 @@ export default function LogIn({
                 autoComplete="email"
                 value={email}
                 aria-invalid={errors.email}
-                className={`bg-[#fff9e7] text-[#6f5345] ${
+                className={`bg-[#fff9e7] text-[#6f5345] dark:text-[#fffbee] ${
                   errors.email ? errorRing : ""
                 }`}
                 onChange={(e) => {
@@ -166,7 +172,7 @@ export default function LogIn({
                 autoComplete="current-password"
                 value={password}
                 aria-invalid={errors.password}
-                className={`bg-[#fff9e7] text-[#6f5345] ${
+                className={`bg-[#fff9e7] text-[#6f5345] dark:text-[#fffbee]  ${
                   errors.password ? errorRing : ""
                 }`}
                 onChange={(e) => {
