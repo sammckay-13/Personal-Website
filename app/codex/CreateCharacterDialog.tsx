@@ -46,7 +46,7 @@ export function CreateCharacterDialog({
   const [role, setRole] = useState("");
   const [voice_description, setVoiceDescription] = useState("");
 
-  const [errors, setErrors] = useState({ name: false});
+  const [errors, setErrors] = useState({ name: false });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   function reset() {
@@ -176,7 +176,8 @@ export function CreateCharacterDialog({
                 id="character-description"
                 value={description}
                 onChange={(e) => {
-                  setDescription(e.target.value);}}
+                  setDescription(e.target.value);
+                }}
                 placeholder="Who are they? What do they look like?"
               />
             </Field>

@@ -1,4 +1,13 @@
 "use client";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { ShadColorPicker } from "@/components/ui/color-picker";
+import { Textarea } from "@/components/ui/textarea";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 
 const P = "vec2 p = gl_FragCoord.xy / u_res - 0.5;";
@@ -65,12 +74,11 @@ const HEADER =
 const VERTEX = "attribute vec2 a;void main(){gl_Position=vec4(a,0,1);}";
 
 export default function ShaderPlayground() {
-  const [lesson, setLesson] = useState(0);
-  const [drafts, setDrafts] = useState(() => LESSONS.map((l) => l.code));
+  const [userCode, setUserCode] = useState(LESSONS[0].code);
+  const [code, setCode] = useState(LESSONS[0].code);
   const [error, setError] = useState("");
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const mouse = useRef<[number, number]>([0.5, 0.5]);
-  const code = drafts[lesson];
 
   // Rebuild the shader and restart the draw loop whenever the code changes
   useEffect(() => {
@@ -136,9 +144,6 @@ export default function ShaderPlayground() {
     };
   }, [code]);
 
-  const update = (value: string) =>
-    setDrafts((d) => d.map((c, i) => (i === lesson ? value : c)));
-
   const move = (e: PointerEvent<HTMLCanvasElement>) => {
     const r = e.currentTarget.getBoundingClientRect();
     mouse.current = [
@@ -148,38 +153,54 @@ export default function ShaderPlayground() {
   };
 
   return (
-    <div>
-      <div>
-        <textarea
-          value={code}
-          onChange={(e) => update(e.target.value)}
-          spellCheck={false}
-          rows={12}
-          aria-label="Shader code"
+    <Tooltip>
+      <div className="flex flex-col gap-7 md:flex-row md:ml-15">
+        <div className="flex flex-col ml-15 md:w-[50%] w-[75%] p-1 h-full rounded">
+          <Textarea
+            className="w-full min-h-130 mt-14 bg-white"
+            placeholder="Paste SVG Data Here"
+            value={userCode}
+            onChange={(e) => setUserCode(e.target.value)}
+          />
+          <div className="flex flex-row justify-between w-full">
+            <Button
+              className="flex items-center w-full justify-center mt-2 text-white rounded hover:bg-[#c74119] bg-[#e64d1f] p-1 font-semibold"
+              onClick={() => setUserCode("")}
+            >
+              Clear
+            </Button>
+          </div>
+          <TooltipTrigger></TooltipTrigger>
+          <Button
+            className="flex-1 text-white bg-[#a02020] hover:bg-[#c74119] font-semibold"
+            onClick={() => setCode(userCode)}
+          >
+            Render
+          </Button>
+        </div>
+        <TooltipContent className="bg-green text-[#fffbee] text-md border">
+          Clear Shader Data
+        </TooltipContent>
+        <div className="flex flex-row gap-2 mt-2"></div>
+        <div></div>
+
+        <canvas
+          ref={canvasRef}
+          width={500}
+          height={500}
+          onPointerMove={move}
+          className="mt-20 rounded-lg border border-[#fffbee]"
           style={{
+            flex: "1 1 280px",
+            maxWidth: 500,
             width: "100%",
-            boxSizing: "border-box",
-            fontFamily: "monospace",
+            aspectRatio: "1",
+            height: "auto",
+            alignSelf: "start",
+            touchAction: "none",
           }}
         />
-        <button onClick={() => update(LESSONS[lesson].code)}>Reset code</button>
-        <pre style={{ color: "crimson", whiteSpace: "pre-wrap" }}>{error}</pre>
       </div>
-      <canvas
-        ref={canvasRef}
-        width={500}
-        height={500}
-        onPointerMove={move}
-        style={{
-          flex: "1 1 280px",
-          maxWidth: 500,
-          width: "100%",
-          aspectRatio: "1",
-          height: "auto",
-          alignSelf: "start",
-          touchAction: "none",
-        }}
-      />
-    </div>
+    </Tooltip>
   );
 }
