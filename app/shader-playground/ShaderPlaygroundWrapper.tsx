@@ -222,7 +222,7 @@ export default function ShaderPlayground() {
         width={500}
         height={500}
         onPointerMove={move}
-        className="aspect-square w-full max-w-125 mt-13 touch-none rounded-lg border border-[#fffbee]"
+        className="aspect-square w-full max-w-125 mt-13 touch-none rounded-lg border border-[#6f5345] dark:border-[#fffbee]"
       />
     </div>
   );
