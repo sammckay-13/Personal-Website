@@ -185,7 +185,7 @@ export default function ShaderPlayground() {
         </DropdownMenu>
 
         <Textarea
-          className="min-h-130 w-full bg-white font-mono text-white"
+          className="min-h-130 w-full bg-white font-mono dark:text-white text-[#6f5345]"
           placeholder="Write your shader here"
           aria-label="Shader code"
           spellCheck={false}
