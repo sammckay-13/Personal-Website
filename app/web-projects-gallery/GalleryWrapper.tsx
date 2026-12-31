@@ -14,7 +14,7 @@ import DNDBuddy from "@/assets/imgs/projects/DNDBuddy.png";
 import Coded_message from "@/assets/imgs/projects/Coded_message.png";
 import Hermes_Discord from "@/assets/imgs/projects/HermesDiscord.png";
 import AnteraCodex from "@/assets/imgs/projects/AnteraCodex.png";
-import WebDNDCodex from "@/assets/imgs/projects/WebDNDCodex.png"
+import WebDNDCodex from "@/assets/imgs/projects/WebDNDCodex.png";
 import ImagePlaceholder from "@/assets/imgs/ImagePlaceholder.png";
 import ComingSoon from "@/assets/imgs/projects/ComingSoon.svg";
 
@@ -43,7 +43,8 @@ export default function GalleryWrapper() {
     },
     {
       name: "Web DND Codex",
-      description: "A web based Dungeons and Dragons codex with betterAuth integration for users to create accounts to save their Dungeons and Dragons Non-Player Characters.",
+      description:
+        "A web based Dungeons and Dragons codex with betterAuth integration for users to create accounts to save their Dungeons and Dragons Non-Player Characters.",
       url: "https://mckaypable.com/codex",
       image: WebDNDCodex,
     },

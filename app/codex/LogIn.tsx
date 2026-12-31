@@ -117,19 +117,14 @@ export default function LogIn({
           className={outlineButton}
           onClick={handleLogOut}
         >
-          <span className="text-lg p-1 flex gap-1 mt-1">
-
-          Log Out
-          </span>
+          <span className="text-lg p-1 flex gap-1 mt-1">Log Out</span>
         </Button>
       ) : (
         <Dialog open={isOpen} onOpenChange={handleOpenChange}>
           <DialogTrigger
             render={<Button variant="outline" className={outlineButton} />}
           >
-            <span className="text-lg p-1 flex gap-1 mt-1">
-            Log In
-            </span>
+            <span className="text-lg p-1 flex gap-1 mt-1">Log In</span>
           </DialogTrigger>
 
           <DialogContent className="bg-[#6f5345] border border-[#fffbee] text-[#fffbee]">
